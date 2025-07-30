@@ -2,15 +2,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmailSubscription } from "@/components/email-subscription";
 import { FAQSection } from "@/components/faq-section";
-import { givingTraditionsByReligion, festivalCalendarData } from "@/lib/festival-data";
+import { FestivalList } from "@/components/festival-list";
+import { givingTraditionsByReligion } from "@/lib/festival-data";
 import { 
   Heart, 
-  Utensils, 
-  HandHeart, 
   Calendar, 
   Shield, 
   Users, 
-  Menu
+  Menu,
+  MapPin
 } from "lucide-react";
 
 export default function Home() {
@@ -63,34 +63,21 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-secondary mb-6 leading-tight">
-              Celebrate with Compassion:<br />
-              <span className="text-primary">Donate on Indian Festivals</span>
+              Your Complete Guide to<br />
+              <span className="text-primary">Indian Festivals FY 2025</span>
             </h1>
             <p className="text-xl sm:text-2xl text-gray-600 mb-8 leading-relaxed">
-              Transform festivals into moments of giving. Support those in need during India's most auspicious occasions and earn blessings that last a lifetime.
+              Discover the rich tapestry of Indian festivals throughout the financial year. From major celebrations to regional traditions, explore dates, significance, and cultural heritage.
             </p>
             
-            {/* Primary CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
-              <Button className="bg-primary hover:bg-red-600 text-white px-8 py-4 text-lg font-semibold hover-lift shadow-lg w-full sm:w-auto">
-                <Utensils className="mr-2 w-5 h-5" />
-                Give Food This Festival
-              </Button>
-              <Button className="bg-primary hover:bg-red-600 text-white px-8 py-4 text-lg font-semibold hover-lift shadow-lg w-full sm:w-auto">
-                <HandHeart className="mr-2 w-5 h-5" />
-                Protect Abandoned Elderly This Festival
-              </Button>
-            </div>
-            
-            {/* Secondary CTA */}
+            {/* Primary CTA */}
             <div className="mb-8">
               <Button
                 onClick={() => scrollToSection('festivals')}
-                variant="outline"
-                className="text-primary border-2 border-primary hover:bg-primary hover:text-white px-6 py-3 font-semibold"
+                className="bg-primary hover:bg-red-600 text-white px-8 py-4 text-lg font-semibold hover-lift shadow-lg"
               >
                 <Calendar className="mr-2 w-5 h-5" />
-                See Festival Calendar
+                Explore Festival Calendar
               </Button>
             </div>
             
@@ -126,119 +113,65 @@ export default function Home() {
           </div>
 
           {/* Festival List */}
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Festival</th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Date</th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Type</th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Significance</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200">
-                  {festivalCalendarData.flatMap(month => 
-                    month.festivals.map((festival, index) => (
-                      <tr key={`${month.month}-${festival.name}-${index}`} className="hover:bg-gray-50 transition-colors">
-                        <td className="px-6 py-4">
-                          <div className="font-medium text-gray-900">{festival.name}</div>
-                        </td>
-                        <td className="px-6 py-4 text-sm text-gray-500">
-                          {festival.date}
-                        </td>
-                        <td className="px-6 py-4">
-                          <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-                            festival.type === 'Major' ? 'bg-primary text-white' :
-                            festival.type === 'National Holiday' ? 'bg-blue-100 text-blue-800' :
-                            festival.type === 'Regional' ? 'bg-green-100 text-green-800' :
-                            'bg-yellow-100 text-yellow-800'
-                          }`}>
-                            {festival.type}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4 text-sm text-gray-600">
-                          {festival.significance}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <FestivalList />
         </div>
       </section>
 
-      {/* Why Donate on Festivals Section */}
-      <section id="why-donate" className="py-16 sm:py-20">
+      {/* Festival Statistics Section */}
+      <section id="statistics" className="py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-4">
-              Why Donate During Festivals?
+              Festival Statistics FY 2025
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Across all faiths and traditions, festivals are times of abundance, gratitude, and sharing. Learn why charitable giving during these sacred moments multiplies blessings.
+              Comprehensive overview of India's rich festival calendar across different traditions and regions.
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {givingTraditionsByReligion.map((tradition, index) => (
-              <Card 
-                key={index} 
-                className={`p-8 text-center hover-lift ${tradition.color === 'primary' ? 'bg-primary text-white' : 'bg-white'}`}
-              >
-                <CardContent className="p-0">
-                  <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 ${
-                    tradition.color === 'primary' 
-                      ? 'bg-white bg-opacity-20' 
-                      : tradition.color === 'orange' ? 'bg-orange-100' :
-                        tradition.color === 'green' ? 'bg-green-100' :
-                        tradition.color === 'blue' ? 'bg-blue-100' :
-                        tradition.color === 'red' ? 'bg-red-100' :
-                        tradition.color === 'yellow' ? 'bg-yellow-100' :
-                        'bg-gray-100'
-                  }`}>
-                    <i className={`${tradition.icon} text-2xl ${
-                      tradition.color === 'primary' 
-                        ? 'text-white' 
-                        : tradition.color === 'orange' ? 'text-orange-600' :
-                          tradition.color === 'green' ? 'text-green-600' :
-                          tradition.color === 'blue' ? 'text-blue-600' :
-                          tradition.color === 'red' ? 'text-red-600' :
-                          tradition.color === 'yellow' ? 'text-yellow-600' :
-                          'text-gray-600'
-                    }`}></i>
-                  </div>
-                  <h3 className={`text-xl font-semibold mb-4 ${
-                    tradition.color === 'primary' ? 'text-white' : 'text-secondary'
-                  }`}>
-                    {tradition.religion}
-                  </h3>
-                  <p className={`mb-4 ${
-                    tradition.color === 'primary' ? 'text-white opacity-90' : 'text-gray-600'
-                  }`}>
-                    {tradition.description}
-                  </p>
-                  <ul className={`text-sm space-y-1 ${
-                    tradition.color === 'primary' ? 'text-white opacity-75' : 'text-gray-500'
-                  }`}>
-                    {tradition.traditions.map((item, idx) => (
-                      <li key={idx}>• {item}</li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <Card className="p-6 text-center hover-lift">
+              <CardContent className="p-0">
+                <div className="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Calendar className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold text-secondary mb-2">35+</h3>
+                <p className="text-gray-600">Major Festivals</p>
+              </CardContent>
+            </Card>
+
+            <Card className="p-6 text-center hover-lift">
+              <CardContent className="p-0">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="w-8 h-8 text-green-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-secondary mb-2">28</h3>
+                <p className="text-gray-600">States & UTs</p>
+              </CardContent>
+            </Card>
+
+            <Card className="p-6 text-center hover-lift">
+              <CardContent className="p-0">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-8 h-8 text-blue-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-secondary mb-2">6+</h3>
+                <p className="text-gray-600">Religious Traditions</p>
+              </CardContent>
+            </Card>
+
+            <Card className="p-6 text-center hover-lift">
+              <CardContent className="p-0">
+                <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Heart className="w-8 h-8 text-yellow-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-secondary mb-2">365</h3>
+                <p className="text-gray-600">Days of Celebration</p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
-
-      {/* Email Subscription Widget */}
-      <EmailSubscription />
-
-      {/* FAQ Section */}
-      <FAQSection />
 
       {/* Footer */}
       <footer className="bg-secondary text-white py-12">
